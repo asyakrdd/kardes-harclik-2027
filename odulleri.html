@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KardeşBank | Abime Özel</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #ffffff;
+            color: #514334;
+            font-family: 'DM Sans', sans-serif;
+            padding: 30px 18px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #b49a6b;
+            padding-bottom: 18px;
+            margin-bottom: 38px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: #594735;
+        }
+
+        .back-link {
+            color: #8b765a;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .intro span {
+            color: #98794c;
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 500;
+            font-size: 48px;
+            margin-top: 12px;
+            color: #4b2e1d;
+        }
+
+        .intro p {
+            color: #765b45;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 19px;
+            margin-top: 10px;
+        }
+
+        /* MEKTUP VE FOTOĞRAFLAR */
+
+        .letter-layout {
+            display: grid;
+            grid-template-columns: 180px minmax(0, 850px) 180px;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        /* MEKTUP KUTUSU */
+
+        .letter {
+            width: 100%;
+            background: #fffaf3;
+            border: 1px solid #e8dfd1;
+            border-radius: 25px;
+            padding: 22px 30px;
+            box-shadow: 0 5px 15px rgba(80, 60, 35, 0.08);
+        }
+
+        .letter-section {
+            display: grid;
+            grid-template-columns: 115px 1fr;
+            align-items: center;
+            gap: 25px;
+            padding: 17px 0;
+            border-bottom: 1px solid #dfc9ac;
+        }
+
+        .letter-section:last-child {
+            border-bottom: none;
+        }
+
+        /* BAŞLIKLARIN YANINDAKİ BÜYÜK SEMBOLLER */
+
+        .section-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            min-height: 65px;
+            border-right: 1px solid #d9c5a7;
+            padding-right: 20px;
+            color: #8b603b;
+            font-family: 'Playfair Display', serif;
+            font-size: 43px;
+        }
+
+        .letter-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 600;
+            color: #4b2e1d;
+            margin-bottom: 4px;
+        }
+
+        .letter-section p {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            line-height: 1.55;
+            color: #4e3929;
+        }
+
+        /* BÜYÜK FOTOĞRAF ÇERÇEVELERİ */
+
+        .side-photo {
+            position: relative;
+            width: 180px;
+            background: white;
+            padding: 11px 11px 30px;
+            border: 1px solid #e6ddce;
+            box-shadow: 0 8px 20px rgba(70, 50, 30, 0.16);
+            flex-shrink: 0;
+        }
+
+        .side-photo.left {
+            transform: rotate(-8deg);
+        }
+
+        .side-photo.right {
+            transform: rotate(8deg);
+        }
+
+        .side-photo img {
+            display: block;
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .tape {
+            position: absolute;
+            width: 85px;
+            height: 19px;
+            background: rgba(205, 173, 133, 0.75);
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            z-index: 2;
+        }
+
+        /* ALT YAZI VE ANA SAYFA BUTONU */
+
+        .photo-caption {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 28px;
+            color: #65432c;
+            margin-top: 30px;
+        }
+
+        .home-button {
+            display: block;
+            width: fit-content;
+            margin: 25px auto 0;
+            padding: 15px 45px;
+            border-radius: 10px;
+            background: #98704d;
+            color: white;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 12px rgba(80, 50, 25, 0.15);
+            transition: 0.3s;
+        }
+
+        .home-button:hover {
+            background: #765237;
+        }
+
+        footer {
+            text-align: center;
+            color: #806b58;
+            font-family: 'Playfair Display', serif;
+            font-size: 13px;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid #b49a6b;
+        }
+
+        /* DAR EKRANLAR */
+
+        @media (max-width: 850px) {
+
+            .letter-layout {
+                display: flex;
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .letter {
+                width: 100%;
+                order: 2;
+            }
+
+            .side-photo {
+                width: 190px;
+            }
+
+            .side-photo img {
+                height: 220px;
+            }
+
+            .side-photo.left {
+                align-self: flex-start;
+                margin-left: 15px;
+                order: 1;
+            }
+
+            .side-photo.right {
+                align-self: flex-end;
+                margin-right: 15px;
+                order: 3;
+            }
+        }
+
+        /* TELEFON */
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            header {
+                margin-bottom: 30px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .back-link {
+                font-size: 11px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .intro p {
+                font-size: 15px;
+            }
+
+            .letter {
+                padding: 15px 17px;
+            }
+
+            .letter-section {
+                grid-template-columns: 48px 1fr;
+                gap: 12px;
+                padding: 15px 0;
+            }
+
+            .section-icon {
+                font-size: 27px;
+                padding-right: 10px;
+            }
+
+            .letter-section h2 {
+                font-size: 17px;
+            }
+
+            .letter-section p {
+                font-size: 13px;
+                line-height: 1.6;
+            }
+
+            .side-photo {
+                width: 170px;
+            }
+
+            .side-photo img {
+                height: 200px;
+            }
+
+            .photo-caption {
+                font-size: 21px;
+            }
+
+            .home-button {
+                padding: 13px 30px;
+                font-size: 13px;
+            }
+        }
+
+/* FOTOĞRAFLARIN YENİ KONUMU VE BOYUTU */
+
+.letter-layout {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.letter {
+    width: 850px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.side-photo {
+    position: absolute;
+    top: 0;
+    width: 145px;
+    height: 165px;
+    padding: 8px 8px 20px;
+    background: white;
+    border: 1px solid #e6ddce;
+    box-shadow: 0 8px 20px rgba(70, 50, 30, 0.16);
+    z-index: 5;
+}
+
+.side-photo.left {
+    left: 0;
+    transform: rotate(-7deg);
+}
+
+.side-photo.right {
+    right: 0;
+    transform: rotate(7deg);
+}
+
+.side-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* TELEFON VE DAR EKRAN */
+
+@media (max-width: 1100px) {
+    .letter-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .side-photo {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        width: 145px;
+        height: 165px;
+    }
+
+    .side-photo.left {
+        align-self: flex-start;
+    }
+
+    .side-photo.right {
+        align-self: flex-end;
+    }
+}
+/* FOTOĞRAFLARI BÜYÜT - SON AYAR */
+
+.side-photo {
+    width: 200px !important;
+    height: 220px !important;
+    padding: 10px 10px 30px !important;
+}
+
+.side-photo img {
+    width: 100% !important;
+    height: 180px !important;
+    object-fit: cover !important;
+}
+
+/* Fotoğrafların yerleri aynı kalacak */
+
+.side-photo.left {
+    left: 0;
+}
+
+.side-photo.right {
+    right: 0;
+}
+/* FOTOĞRAFLARIN SON KONUMU */
+
+.letter-layout {
+    position: relative;
+}
+
+.side-photo {
+    position: absolute !important;
+    top: 100px !important;
+    width: 210px !important;
+    height: 230px !important;
+    padding: 10px 10px 30px !important;
+    z-index: 10;
+}
+
+.side-photo.left {
+    left: -260px !important;
+    right: auto !important;
+    transform: rotate(-7deg);
+}
+
+.side-photo.right {
+    right: -260px !important;
+    left: auto !important;
+    transform: rotate(7deg);
+}
+
+.side-photo img {
+    width: 100% !important;
+    height: 190px !important;
+    object-fit: cover !important;
+}
+/* FOTOĞRAFLARI BULUNDUKLARI YERDE BÜYÜT */
+
+.side-photo {
+    width: 300px !important;
+    height: 320px !important;
+    padding: 15px 15px 35px !important;
+}
+
+.side-photo img {
+    width: 100% !important;
+    height: 260px !important;
+    object-fit: cover !important;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">KardeşBank.</div>
+            <a href="index.html" class="back-link">
+                ← Ana Sayfaya Dön
+            </a>
+        </header>
+
+        <div class="intro">
+            <span>2027 • ABİME ÖZEL</span>
+            <h1>Sana Küçük Bir Mektubum Var... ♡</h1>
+            <p>Bu sayfada senin için birkaç güzel sözüm var.</p>
+        </div>
+
+        <!-- MEKTUP VE İKİ FOTOĞRAF -->
+
+        <div class="letter-layout">
+
+            <!-- SOL FOTOĞRAF -->
+
+            <div class="side-photo left">
+                <div class="tape"></div>
+                <img src="images/abi-ozel-2.jpg" alt="Birlikte güzel bir anımız">
+            </div>
+
+            <!-- ORTA MEKTUP -->
+
+            <div class="letter">
+
+                <section class="letter-section">
+
+                    <div class="section-icon">♙</div>
+
+                    <div>
+                        <h2>Bu yıl için teşekkür ederim.</h2>
+
+                        <p>
+                            Bu yıl boyunca benim için verdiğin bütün emekler,
+                            gösterdiğin çaba ve her koşulda yanımda olduğun için
+                            sana çok teşekkür ederim. Her ihtiyacımı karşılamak
+                            ve beni mutlu etmek için verdiğin mücadeleyi
+                            hiçbir zaman unutmayacağım.
+                        </p>
+                    </div>
+
+                </section>
+
+                <section class="letter-section">
+
+                    <div class="section-icon">♡</div>
+
+                    <div>
+                        <h2>İyi ki benim abimsin.</h2>
+
+                        <p>
+                            Senin hayatımda olman benim için gerçekten büyük
+                            bir şans. Bazen söylemesem de yaptığın her şeyi
+                            görüyor, değerini biliyor ve seninle gurur duyuyorum.
+                        </p>
+                    </div>
+
+                </section>
+
+                <section class="letter-section">
+
+                    <div class="section-icon">☆</div>
+
+                    <div>
+                        <h2>2027 senin yılın olsun!</h2>
+
+                        <p>
+                            Yeni yılda başarılarının katlanarak artmasını,
+                            emeklerinin karşılığını fazlasıyla almanı diliyorum.
+                            Umarım bu yıl senin için daha huzurlu, daha mutlu,
+                            daha sağlıklı ve güzel başlangıçlarla dolu olur.
+                        </p>
+                    </div>
+
+                </section>
+
+                <section class="letter-section">
+
+                    <div class="section-icon">✈</div>
+
+                    <div>
+                        <h2>Birlikte daha nice güzel anılara...</h2>
+
+                        <p>
+                            Bu yıl seninle daha güzel anılar biriktirmek,
+                            birlikte daha fazla vakit geçirmek ve fırsat
+                            buldukça yeni şehirler, yeni ülkeler keşfetmek
+                            istiyorum. Umarım bol bol gezdiğimiz, güldüğümüz,
+                            yeni yerler gördüğümüz ve yıllar sonra bile
+                            yüzümüzde tebessüm bırakacak nice güzel
+                            anılarımızın olduğu bir yıl geçiririz.
+                        </p>
+                    </div>
+
+                </section>
+
+                <section class="letter-section">
+
+                    <div class="section-icon">∞</div>
+
+                    <div>
+                        <h2>Son olarak...</h2>
+
+                        <p>
+                            Her şey için tekrar teşekkür ederim.
+                            İyi ki varsın, iyi ki benim abimsin.
+                            Seni çok seviyorum. ♡
+                        </p>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- SAĞ FOTOĞRAF -->
+
+            <div class="side-photo right">
+                <div class="tape"></div>
+                <img src="images/abi-ozel-1.jpg" alt="Birlikte güzel bir anımız">
+            </div>
+
+        </div>
+
+        <p class="photo-caption">
+            İyi ki varsın abiciğim. ♡
+        </p>
+
+        <a href="index.html" class="home-button">
+            ANA SAYFAYA DÖN
+        </a>
+
+        <footer>
+            © 2027 KardeşBank | Sevgiyle hazırlandı.
+        </footer>
+
+    </div>
+
+</body>
+</html>

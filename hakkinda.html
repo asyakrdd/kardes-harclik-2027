@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KardeşBank | Hakkında</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #ffffff;
+            color: #4b2e1d;
+            font-family: 'DM Sans', sans-serif;
+            padding: 30px 25px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #b49a6b;
+            padding-bottom: 20px;
+            margin-bottom: 38px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #4b2e1d;
+            text-align: center;
+        }
+
+        .back-link {
+            color: #65432c;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .brand-subtitle {
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 5px;
+            color: #765b45;
+            margin-top: 5px;
+        }
+
+        .intro {
+            text-align: center;
+            margin: 35px 0 30px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 56px;
+            font-weight: 500;
+            color: #4b2e1d;
+        }
+
+        .intro p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 25px;
+            color: #98704d;
+            margin-top: 8px;
+        }
+
+        .decoration {
+            color: #b49a6b;
+            font-size: 30px;
+            margin-top: 15px;
+            letter-spacing: 5px;
+        }
+
+        /* KARDESBANK TANITIM KUTUSU */
+
+        .about-box {
+            max-width: 1080px;
+            margin: auto;
+            background: #fffaf3;
+            border: 1px solid #e8dfd1;
+            border-radius: 25px;
+            padding: 35px 45px;
+            display: grid;
+            grid-template-columns: 190px 1fr;
+            align-items: center;
+            gap: 35px;
+            box-shadow: 0 5px 15px rgba(80, 60, 35, 0.06);
+        }
+
+        .about-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 150px;
+            border-right: 1px solid #b49a6b;
+            font-size: 85px;
+            color: #98704d;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.65;
+            color: #4e3929;
+        }
+
+        .about-text .note {
+            font-style: italic;
+            color: #98704d;
+            margin-top: 15px;
+        }
+
+        /* ÜÇ TANITIM KARTI */
+
+        .cards {
+            max-width: 1160px;
+            margin: 30px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #fffaf3;
+            border: 1px solid #e8dfd1;
+            border-radius: 25px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(80, 60, 35, 0.05);
+        }
+
+        .card-icon {
+            font-size: 48px;
+            color: #a17c4e;
+            margin-bottom: 10px;
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: #4b2e1d;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 16px;
+            line-height: 1.55;
+            color: #654d39;
+        }
+
+        /* ALT MESAJ */
+
+        .closing {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 34px;
+            color: #4b2e1d;
+            margin-top: 25px;
+        }
+
+        .home-button {
+            display: block;
+            width: fit-content;
+            margin: 25px auto;
+            padding: 15px 45px;
+            border-radius: 11px;
+            background: #a17c4e;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .home-button:hover {
+            background: #765237;
+        }
+
+        footer {
+            border-top: 1px solid #b49a6b;
+            text-align: center;
+            padding-top: 17px;
+            margin-top: 25px;
+            color: #806b58;
+            font-size: 14px;
+        }
+
+        /* TELEFON VE TABLET */
+
+        @media (max-width: 750px) {
+
+            body {
+                padding: 20px 14px;
+            }
+
+            header {
+                margin-bottom: 25px;
+            }
+
+            .logo {
+                font-size: 30px;
+            }
+
+            .back-link {
+                font-size: 11px;
+            }
+
+            .brand-subtitle {
+                font-size: 9px;
+                letter-spacing: 3px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .intro p {
+                font-size: 19px;
+            }
+
+            .about-box {
+                grid-template-columns: 1fr;
+                padding: 25px 20px;
+                gap: 15px;
+            }
+
+            .about-icon {
+                height: 90px;
+                border-right: none;
+                border-bottom: 1px solid #b49a6b;
+                font-size: 55px;
+                padding-bottom: 15px;
+            }
+
+            .about-text p {
+                font-size: 15px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .card {
+                padding: 22px 18px;
+            }
+
+            .card h2 {
+                font-size: 22px;
+            }
+
+            .card p {
+                font-size: 14px;
+            }
+
+            .closing {
+                font-size: 24px;
+                line-height: 1.4;
+            }
+
+            .home-button {
+                padding: 13px 30px;
+                font-size: 13px;
+            }
+        }
+
+
+/* MASAÜSTÜ SAYFA BOYUTLARI */
+
+@media (min-width: 751px) {
+
+    body {
+        padding: 20px 18px;
+    }
+
+    .container {
+        max-width: 1050px;
+    }
+
+    header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+    }
+
+    header .back-link {
+        justify-self: start;
+        font-size: 12px;
+    }
+
+    header > div {
+        justify-self: center;
+    }
+
+    .logo {
+        font-size: 37px;
+        text-align: center;
+    }
+
+    .brand-subtitle {
+        font-size: 10px;
+        letter-spacing: 4px;
+        text-align: center;
+        margin-top: 3px;
+    }
+
+    .intro {
+        margin: 25px 0 22px;
+    }
+
+    h1 {
+        font-size: 43px;
+    }
+
+    .intro p {
+        font-size: 20px;
+    }
+
+    .decoration {
+        font-size: 24px;
+        margin-top: 10px;
+    }
+
+    .about-box {
+        max-width: 900px;
+        padding: 25px 35px;
+        grid-template-columns: 150px 1fr;
+        gap: 25px;
+    }
+
+    .about-icon {
+        height: 120px;
+        font-size: 65px;
+    }
+
+    .about-text p {
+        font-size: 15px;
+    }
+
+    .cards {
+        max-width: 970px;
+        gap: 18px;
+        margin-top: 22px;
+    }
+
+    .card {
+        padding: 20px 15px;
+    }
+
+    .card-icon {
+        font-size: 38px;
+    }
+
+    .card h2 {
+        font-size: 21px;
+    }
+
+    .card p {
+        font-size: 13px;
+    }
+
+    .closing {
+        font-size: 27px;
+        margin-top: 22px;
+    }
+
+    .home-button {
+        padding: 12px 35px;
+        font-size: 13px;
+        margin: 20px auto;
+    }
+
+    footer {
+        font-size: 12px;
+        margin-top: 20px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <a href="index.html" class="back-link">
+                ← Ana Sayfaya Dön
+            </a>
+
+            <div>
+                <div class="logo">KardeşBank.</div>
+                <div class="brand-subtitle">
+                    AİLE FİNANS KURUMU
+                </div>
+            </div>
+
+            <div></div>
+
+        </header>
+
+        <div class="intro">
+
+            <h1>KardeşBank Hakkında</h1>
+
+            <p>
+                Kardeşliğin en güzel yatırımı.
+            </p>
+
+            <div class="decoration">
+                ✦ ───── ♡ ───── ✦
+            </div>
+
+        </div>
+
+        <!-- TANITIM BÖLÜMÜ -->
+
+        <section class="about-box">
+
+            <div class="about-icon">
+                ♧
+            </div>
+
+            <div class="about-text">
+
+                <p>
+                    <strong>KardeşBank</strong>, abime özel olarak,
+                    sevgiyle ve biraz da mizahla hazırlanmış
+                    kişisel bir harçlık destek sistemidir.
+                    Amacı, kardeşlik bağımızı güçlendirmek,
+                    yolculuğumuzda küçük sürprizlerle sana
+                    eşlik etmektir.
+                </p>
+
+                <p class="note">
+                    Bu site, gerçek bir banka veya finans kurumu
+                    değildir; sadece sana özel, eğlenceli ve
+                    anlamlı bir kardeşlik projesidir. ♡
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- TANITIM KARTLARI -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <div class="card-icon">♡</div>
+
+                <h2>Sevgiyle Kuruldu</h2>
+
+                <p>
+                    Kardeşliğin değerini bilen,
+                    sana özel bir destek alanı
+                    oluşturmak için sevgiyle hazırlandı.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">∞</div>
+
+                <h2>Sınırsız Kardeşlik</h2>
+
+                <p>
+                    Sadece bir harçlık sistemi değil;
+                    aynı zamanda paylaşım, destek ve
+                    her zaman yanında olma sözü.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">◎</div>
+
+                <h2>2027 Hedefleri</h2>
+
+                <p>
+                    Daha çok birlikte gezmek,
+                    yeni anılar biriktirmek ve
+                    kardeşliğimizi her yıl daha da güçlendirmek.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- KAPANIŞ -->
+
+        <div class="closing">
+            Burada en değerli yatırım, kardeşlik. ♡
+        </div>
+
+        <a href="index.html" class="home-button">
+            ANA SAYFAYA DÖN
+        </a>
+
+        <footer>
+            © 2027 KardeşBank | Sevgiyle hazırlandı.
+        </footer>
+
+    </div>
+
+</body>
+</html>
